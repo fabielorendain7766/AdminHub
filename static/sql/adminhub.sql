@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 28-05-2026 a las 22:12:46
+-- Tiempo de generación: 04-06-2026 a las 19:44:26
 -- Versión del servidor: 8.4.8
 -- Versión de PHP: 7.4.9
 
@@ -20,6 +20,28 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `adminhub`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `mensaje`
+--
+
+CREATE TABLE `mensaje` (
+  `id` int NOT NULL,
+  `id_usuario` int NOT NULL,
+  `contenido` text COLLATE utf8mb4_spanish_ci NOT NULL,
+  `fecha` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `mensaje`
+--
+
+INSERT INTO `mensaje` (`id`, `id_usuario`, `contenido`, `fecha`) VALUES
+(1, 7, 'puajajajajaja', '2026-05-28 23:36:53'),
+(2, 7, 'jijijiji', '2026-05-28 23:52:59'),
+(3, 7, 'memmmmmmbrasido', '2026-05-29 00:47:46');
 
 -- --------------------------------------------------------
 
@@ -71,6 +93,13 @@ INSERT INTO `usuario` (`id`, `nombre`, `correo`, `clave`, `perfil`) VALUES
 --
 
 --
+-- Indices de la tabla `mensaje`
+--
+ALTER TABLE `mensaje`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id_usuario` (`id_usuario`);
+
+--
 -- Indices de la tabla `reporte`
 --
 ALTER TABLE `reporte`
@@ -89,6 +118,12 @@ ALTER TABLE `usuario`
 --
 
 --
+-- AUTO_INCREMENT de la tabla `mensaje`
+--
+ALTER TABLE `mensaje`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
 -- AUTO_INCREMENT de la tabla `reporte`
 --
 ALTER TABLE `reporte`
@@ -103,6 +138,12 @@ ALTER TABLE `usuario`
 --
 -- Restricciones para tablas volcadas
 --
+
+--
+-- Filtros para la tabla `mensaje`
+--
+ALTER TABLE `mensaje`
+  ADD CONSTRAINT `mensaje_ibfk_1` FOREIGN KEY (`id_usuario`) REFERENCES `usuario` (`id`) ON DELETE CASCADE;
 
 --
 -- Filtros para la tabla `reporte`
