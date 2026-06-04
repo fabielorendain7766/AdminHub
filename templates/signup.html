@@ -1,0 +1,44 @@
+{% extends 'layout.html' %}
+
+{% block titulo %}
+Registro
+{% endblock %}
+
+{% block contenido %}
+
+<div class="registro-wrapper">
+    <div class="registro-container">
+        <h2>Crear cuenta</h2>
+
+        <form action="{{ url_for('signup') }}" method="POST" onsubmit="return validarPassword()">
+            
+            <input type="text" name="nombre" placeholder="Nombre completo" required>
+
+            <input type="email" name="correo" placeholder="Correo electrónico" required>
+
+            <input type="password" name="clave" id="clave" placeholder="Contraseña" required>
+
+            <input type="password" name="confirmar_clave" id="confirmar_clave" placeholder="Confirmar contraseña" required>
+
+            <button type="submit">Registrarse</button>
+        </form>
+
+        <p id="error" style="color:red;"></p>
+    </div>
+</div>
+
+<script>
+function validarPassword() {
+    let pass = document.getElementById("clave").value;
+    let confirmar = document.getElementById("confirmar_clave").value;
+    let error = document.getElementById("error");
+
+    if (pass !== confirmar) {
+        error.textContent = "Las contraseñas no coinciden.";
+        return false;
+    }
+    return true;
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,255 @@
+/* ============================= */
+/*          MODAL BASE           */
+/* ============================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 1000;
+}
+
+/* estado visible */
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============================= */
+/*         POSICIONES            */
+/* ============================= */
+
+.modal.center {
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.right {
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.modal.left {
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* ============================= */
+/*         CONTENEDOR            */
+/* ============================= */
+
+.modal-box {
+    background: #f2f2f2;
+    border-radius: 12px;
+    padding: 25px;
+    width: 100%;
+    max-width: 400px;
+
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+    animation: modalFadeIn 0.25s ease;
+}
+
+/* ============================= */
+/*          TAMAÑOS              */
+/* ============================= */
+
+.modal-box.sm { max-width: 300px; }
+.modal-box.md { max-width: 400px; }
+.modal-box.lg { max-width: 600px; }
+.modal-box.xl { max-width: 800px; }
+
+/* ============================= */
+/*      MODAL TIPO SIDEBAR       */
+/* ============================= */
+
+.modal.right .modal-box,
+.modal.left .modal-box {
+    height: 100%;
+    border-radius: 12px 0 0 12px;
+}
+
+/* izquierda corrige borde */
+.modal.left .modal-box {
+    border-radius: 0 12px 12px 0;
+}
+
+/* ============================= */
+/*          HEADER               */
+/* ============================= */
+
+.modal-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* botón cerrar */
+.modal-close {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    cursor: pointer;
+    font-size: 20px;
+    color: #555;
+    transition: 0.2s;
+}
+
+.modal-close:hover {
+    color: #000;
+}
+
+/* ============================= */
+/*           BODY                */
+/* ============================= */
+
+.modal-body {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* inputs dentro del modal */
+.modal-body input,
+.modal-body select,
+.modal-body textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+    background-color: #e6e6e6;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.modal-body input:focus,
+.modal-body select:focus,
+.modal-body textarea:focus {
+    outline: none;
+    border: 1px solid #666;
+    background-color: #fff;
+}
+
+/* ============================= */
+/*           FOOTER              */
+/* ============================= */
+
+.modal-footer {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.modal-footer .btn {
+    flex: 1;
+}
+
+/* ============================= */
+/*           BOTONES             */
+/* ============================= */
+
+.modal .btn {
+    display: block;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    background: #444;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.modal .btn:hover {
+    background: #222;
+    transform: translateY(-2px);
+}
+
+/* secundarios */
+.modal .btn-secondary {
+    background: #aaa;
+}
+
+.modal .btn-secondary:hover {
+    background: #777;
+}
+
+/* primarios */
+.modal .btn-primary {
+    background: #444;
+}
+
+.modal .btn-primary:hover {
+    background: #222;
+}
+
+/* ============================= */
+/*         ANIMACIONES           */
+/* ============================= */
+
+@keyframes modalFadeIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ============================= */
+/*      SCROLL INTERNO           */
+/* ============================= */
+
+.modal-box {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-box::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 10px;
+}
+
+.modal-box::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+/* ============================= */
+/*     UTILIDADES OPCIONALES     */
+/* ============================= */
+
+/* centra texto rápido */
+.modal-center-text {
+    text-align: center;
+}
+
+/* espacio superior */
+.modal-spacer {
+    margin-top: 10px;
+}
+
+/* ancho completo botón */
+.modal-full {
+    width: 100%;
+}

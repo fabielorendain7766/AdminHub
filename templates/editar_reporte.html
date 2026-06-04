@@ -1,0 +1,55 @@
+{% extends 'layoutAdmin.html' %}
+
+{% block titulo %}Editar Reporte{% endblock %}
+
+{% block contenido %}
+
+<div class="reporte-wrapper">
+    <div class="reporte-container">
+
+        <h2>Editar Reporte</h2>
+
+        <form action="{{ url_for('editar_reporte', id=reporte[0]) }}" method="POST" id="crear-reporte-form">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="departamento">Departamento</label>
+                    <input type="text" id="departamento" name="departamento"
+                           value="{{ reporte[1] }}" placeholder="Ej. Sistemas" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_maquina">ID Máquina</label>
+                    <input type="text" id="id_maquina" name="id_maquina"
+                           value="{{ reporte[2] }}" placeholder="Ej. PC-042" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="contenido">Contenido</label>
+                <textarea id="contenido" name="contenido"
+                          placeholder="Descripción detallada del reporte..." required>{{ reporte[3] }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="id_usuario">Asignar a usuario</label>
+                <select id="id_usuario" name="id_usuario">
+                    <option value="">— Sin asignar —</option>
+                    {% for u in usuarios %}
+                    <option value="{{ u[0] }}" {% if reporte[4] == u[0] %}selected{% endif %}>
+                        {{ u[1] }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Guardar Cambios</button>
+                <a href="{{ url_for('reportes') }}" class="btn-cancel">Cancelar</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

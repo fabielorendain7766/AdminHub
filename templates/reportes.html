@@ -1,0 +1,62 @@
+{% extends 'layoutAdmin.html' %}
+
+{% block titulo %}Reportes{% endblock %}
+
+{% block contenido %}
+
+<div class="page-header">
+    <h2>Reportes</h2>
+    <a href="{{ url_for('crear_reporte') }}" class="btn-agregar">
+            <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar
+        </a>
+</div>
+
+<div class="card full-width table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Departamento</th>
+                <th>Máquina</th>
+                <th>Contenido</th>
+                <th>Asignado a</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for r in reportes %}
+            <tr>
+                <td>{{ r[0] }}</td>
+                <td>{{ r[1] }}</td>
+                <td>{{ r[2] }}</td>
+                <td>{{ r[3][:40] }}...</td>
+                <td>
+                    {% if r[5] %}
+                        {{ r[5] }}
+                    {% else %}
+                        <span class="texto-sin-asignar">Usuario no asignado</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="acciones">
+                        <a href="{{ url_for('editar_reporte', id=r[0]) }}" class="btn-accion edit">
+                            <svg class="btn-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            Editar
+                        </a>
+                        <form action="{{ url_for('eliminar_reporte', id=r[0]) }}" method="POST" style="display:contents;">
+                            <button class="btn-accion delete" onclick="return confirm('¿Eliminar reporte?')">
+                                <svg class="btn-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                                Eliminar
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

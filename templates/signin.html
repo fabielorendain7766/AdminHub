@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+
+{% block titulo %}
+Iniciar sesión
+{% endblock %}
+
+{% block contenido %}
+
+<div class="registro-wrapper">
+    <div class="registro-container">
+        <h2>Iniciar sesión</h2>
+
+        <form action="{{ url_for('signin') }}" method="POST">
+            
+            <input type="email" name="correo" placeholder="Correo electrónico" required>
+
+            <input type="password" name="clave" placeholder="Contraseña" required>
+
+            <button type="submit">Ingresar</button>
+            <p class="extra-text">
+                ¿No tienes una cuenta? 
+                <a href="{{ url_for('signup') }}">Regístrate aquí</a>
+            </p>
+        </form>
+
+        {% if error %}
+            <p style="color:red; margin-top:10px;">{{ error }}</p>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titulo %}Admin{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR ADMIN -->
+    <aside class="sidebar">
+        <h2 class="logo">Admin</h2>
+
+        <nav>
+            <a href="{{ url_for('usuarios') }}">👤 Usuarios</a>
+            <a href="{{ url_for('reportes') }}">📄 Reportes</a>
+            <a href="{{ url_for('mensajes') }}">✉️ Mensajes</a>
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('signout') }}">🚪 Cerrar sesión</a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <div class="content">
+
+        <header class="topbar">
+            <h1>{{ self.titulo() }}</h1>
+        </header>
+
+        <main class="main scrollable">
+            {% block contenido %}{% endblock %}
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>

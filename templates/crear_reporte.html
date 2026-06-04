@@ -1,0 +1,63 @@
+{% extends 'layoutAdmin.html' %}
+
+{% block titulo %}Crear Reporte{% endblock %}
+
+{% block contenido %}
+
+<div class="reporte-wrapper">
+    <div class="reporte-container">
+
+        <h2>Nuevo Reporte</h2>
+
+        <form action="{{ url_for('crear_reporte') }}" method="POST" id="crear-reporte-form">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="departamento">Departamento</label>
+                    <input type="text" id="departamento" name="departamento"
+                           placeholder="Ej. Sistemas" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_maquina">ID Máquina</label>
+                    <input type="text" id="id_maquina" name="id_maquina"
+                           placeholder="Ej. PC-042" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="contenido">Contenido</label>
+                <textarea id="contenido" name="contenido"
+                          placeholder="Descripción detallada del reporte..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="usuario-input">Asignar a usuario</label>
+                <div class="usuario-autocomplete">
+                    <div class="usuario-input-wrapper">
+                        <input type="text" id="usuario-input"
+                            class="autocomplete-input"
+                            placeholder="Escribe un nombre para buscar..."
+                            autocomplete="off">
+                        <button type="button" class="usuario-clear" title="Limpiar">✕</button>
+                    </div>
+                    <div class="autocomplete-lista"></div>
+                    <div class="usuario-badge">
+                        <span class="avatar"></span>
+                        <span class="badge-nombre"></span>
+                        <button type="button" class="badge-quitar" title="Quitar">✕</button>
+                    </div>
+                    <input type="hidden" id="id_usuario" name="id_usuario">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Guardar Reporte</button>
+                <a href="{{ url_for('reportes') }}" class="btn-cancel">Cancelar</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

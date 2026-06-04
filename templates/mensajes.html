@@ -1,0 +1,118 @@
+{% extends 'layoutAdmin.html' %}
+
+{% block titulo %}Mensajes{% endblock %}
+
+{% block contenido %}
+
+<div class="mensajes-layout">
+
+    <!-- ===== FORMULARIO ===== -->
+    <div class="panel">
+
+        <div class="card">
+
+            <h2>Enviar mensaje</h2>
+
+            <br>
+
+            <form method="POST">
+
+                <div class="form-group">
+
+                    <label>Usuario</label>
+
+                    <select name="id_usuario" required>
+
+                        <option value="">
+                            Selecciona un usuario
+                        </option>
+
+                        {% for u in usuarios %}
+                        <option value="{{ u[0] }}">
+                            {{ u[1] }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Mensaje</label>
+
+                    <textarea
+                        name="contenido"
+                        rows="10"
+                        placeholder="Escribe el mensaje..."
+                        required></textarea>
+
+                </div>
+
+                <button type="submit" class="btn-agregar">
+                    Enviar mensaje
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- ===== HISTORIAL ===== -->
+    <div class="panel">
+
+        <div class="card full-width">
+
+            <div class="page-header">
+                <h2>Mensajes enviados</h2>
+            </div>
+
+            <div class="table-container">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Mensaje</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for m in mensajes %}
+                        <tr>
+
+                            <td>{{ m[0] }}</td>
+
+                            <td>{{ m[1] }}</td>
+
+                            <td>
+                                {% if m[2]|length > 40 %}
+                                    {{ m[2][:40] }}...
+                                {% else %}
+                                    {{ m[2] }}
+                                {% endif %}
+                            </td>
+
+                            <td>{{ m[3] }}</td>
+
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

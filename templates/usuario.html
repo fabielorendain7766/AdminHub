@@ -1,0 +1,149 @@
+{% extends 'layout.html' %}
+
+{% block contenido %}
+
+<div class="usuario-dashboard">
+
+    <!-- ===== MENSAJES ===== -->
+    <div class="panel mensajes-panel">
+
+        <h2>Mensajes</h2>
+
+        {% if mensajes|length > 0 %}
+
+            {% for m in mensajes %}
+
+            <div class="card mensaje-card">
+
+                <h3>Mensaje del administrador</h3>
+
+                <p>{{ m[0] }}</p>
+
+                <small>{{ m[1] }}</small>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="card">
+                <p>No tienes mensajes.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- ===== REPORTES ===== -->
+    <div class="panel reportes-panel">
+
+        <h2>Mis reportes</h2>
+
+        {% if reportes|length > 0 %}
+
+        <div class="table-container">
+
+    <table class="table clickable-table">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Departamento</th>
+                <th>Máquina</th>
+                <th>Contenido</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for r in reportes %}
+            <tr onclick="abrirModal(
+                    '{{ r[0] }}',
+                    '{{ r[1] }}',
+                    '{{ r[2] }}',
+                    `{{ r[3] }}`
+                )">
+
+                <td>{{ r[0] }}</td>
+
+                <td>{{ r[1] }}</td>
+
+                <td>{{ r[2] }}</td>
+
+                <td>
+                    {% if r[3]|length > 25 %}
+                        {{ r[3][:25] }}...
+                    {% else %}
+                        {{ r[3] }}
+                    {% endif %}
+                </td>
+
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+    
+    <!-- ===== MODAL ===== -->
+    <div id="modalReporte" class="modal">
+
+        <div class="modal-content modal-large">
+
+            <span class="close" onclick="cerrarModal()">
+                &times;
+            </span>
+
+            <h2>Detalle del reporte</h2>
+
+            <br>
+
+            <p>
+                <strong>ID:</strong>
+                <span id="modalId"></span>
+            </p>
+
+            <br>
+
+            <p>
+                <strong>Departamento:</strong>
+                <span id="modalDepartamento"></span>
+            </p>
+
+            <br>
+
+            <p>
+                <strong>Máquina:</strong>
+                <span id="modalMaquina"></span>
+            </p>
+
+            <br>
+
+            <p>
+                <strong>Contenido:</strong>
+            </p>
+
+            <br>
+
+            <div class="reporte-completo" id="modalContenido"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+        {% else %}
+
+        <div class="card">
+            <p>No tienes reportes asignados.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
